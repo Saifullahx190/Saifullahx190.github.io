@@ -13,6 +13,8 @@ import ArchitectureLab from "./components/ArchitectureLab";
 import AndroidLiveStage from "./components/AndroidLiveStage";
 import CryptoLab from "./components/CryptoLab";
 import DistributedLab from "./components/DistributedLab";
+import QuantumSystemsDeck from "./components/QuantumSystemsDeck";
+import MagneticSpotlight from "./components/MagneticSpotlight";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
 import { AnimatePresence } from "framer-motion";
@@ -66,6 +68,7 @@ const LandingPage = ({
           onBroadcastPing={onBroadcastPing}
           lastSyncEvent={lastSyncEvent}
         />
+        <QuantumSystemsDeck onOpenTerminal={onOpenTerminal} onToggleMatrix={onToggleMatrix} />
       </>
     )}
     <Suspense fallback={<div className="h-24" />}>
@@ -207,6 +210,7 @@ function App() {
       <PrintResume />
       <div className="no-print">
         <QuantumShaderBg matrixMode={matrixMode} />
+        <MagneticSpotlight />
       </div>
 
       <AnimatePresence mode="wait">

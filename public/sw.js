@@ -1,5 +1,5 @@
-const CACHE_NAME = 'saifullah-portfolio-v5';
-const CORE_ASSETS = ['/', '/index.html', '/profile.webp'];
+const CACHE_NAME = 'saifullah-portfolio-v6.1';
+const CORE_ASSETS = ['/', '/index.html', '/profile.webp', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

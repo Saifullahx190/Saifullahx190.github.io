@@ -1,0 +1,17 @@
+{
+  "name": "Md Abdur Rahman Saifullah — Portfolio",
+  "short_name": "Saifullah",
+  "description": "Android & Full-Stack Web Developer Portfolio — Kotlin, Jetpack Compose, React, WebRTC, WebAssembly",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030014",
+  "theme_color": "#030014",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
