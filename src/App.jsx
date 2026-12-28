@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
 import Navbar from "./components/Navbar";
@@ -7,16 +7,18 @@ import ScrollProgressRail from "./components/ScrollProgressRail";
 import PrintResume from "./components/PrintResume";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
-import AnimatedBackground from "./components/Background";
+import QuantumShaderBg from "./components/QuantumShaderBg";
 import LiveTelemetryBar from "./components/LiveTelemetryBar";
 import ArchitectureLab from "./components/ArchitectureLab";
 import AndroidLiveStage from "./components/AndroidLiveStage";
 import CryptoLab from "./components/CryptoLab";
+import DistributedLab from "./components/DistributedLab";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
 import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 import WelcomeScreen from "./Pages/WelcomeScreen";
+import { runViewTransition } from "./utils/viewTransition";
 
 import Login from "./Pages/Login";
 import Dashboard from "./Pages/Dashboard";
@@ -35,6 +37,9 @@ const LandingPage = ({
   onToggleMatrix,
   clusterState,
   setClusterState,
+  syncedTabs,
+  onBroadcastPing,
+  lastSyncEvent,
 }) => (
   <div className="no-print relative z-10">
     <Navbar
@@ -56,6 +61,11 @@ const LandingPage = ({
         <ArchitectureLab clusterState={clusterState} setClusterState={setClusterState} />
         <AndroidLiveStage />
         <CryptoLab />
+        <DistributedLab
+          syncedTabs={syncedTabs}
+          onBroadcastPing={onBroadcastPing}
+          lastSyncEvent={lastSyncEvent}
+        />
       </>
     )}
     <Suspense fallback={<div className="h-24" />}>
@@ -80,16 +90,99 @@ function App() {
   const [viewMode, setViewMode] = useState("engineer");
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [matrixMode, setMatrixMode] = useState(false);
+  const [syncedTabs, setSyncedTabs] = useState(1);
+  const [lastSyncEvent, setLastSyncEvent] = useState("");
   const [clusterState, setClusterState] = useState({
     replicas: 2,
     trafficSpike: false,
     zeroSignal: false,
   });
 
-  const handleWelcomeDone = () => {
-    setShowWelcome(false);
+  const channelRef = useRef(null);
+  const peersSetRef = useRef(new Set());
+  const tabIdRef = useRef(`tab-${Math.random().toString(36).slice(2, 8)}`);
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const ch = new BroadcastChannel("saifullah_cluster_sync");
+    channelRef.current = ch;
+    const myId = tabIdRef.current;
+
+    const announce = () => ch.postMessage({ type: "HELLO", tabId: myId });
+    ch.onmessage = (ev) => {
+      const msg = ev.data || {};
+      if (msg.tabId === myId) return;
+      if (msg.type === "HELLO") {
+        peersSetRef.current.add(msg.tabId);
+        setSyncedTabs(peersSetRef.current.size + 1);
+        ch.postMessage({ type: "ACK", tabId: myId });
+      } else if (msg.type === "ACK") {
+        peersSetRef.current.add(msg.tabId);
+        setSyncedTabs(peersSetRef.current.size + 1);
+      } else if (msg.type === "BYE") {
+        peersSetRef.current.delete(msg.tabId);
+        setSyncedTabs(peersSetRef.current.size + 1);
+      } else if (msg.type === "STATE") {
+        if (msg.viewMode) setViewMode(msg.viewMode);
+        if (typeof msg.matrixMode === "boolean") setMatrixMode(msg.matrixMode);
+        if (msg.clusterState) setClusterState(msg.clusterState);
+        setLastSyncEvent(`Synced state from ${msg.tabId} at ${new Date().toLocaleTimeString()}`);
+      } else if (msg.type === "PING") {
+        setLastSyncEvent(`Cluster ping received from ${msg.tabId} at ${new Date().toLocaleTimeString()}`);
+      }
+    };
+
+    announce();
+    const onUnload = () => ch.postMessage({ type: "BYE", tabId: myId });
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      onUnload();
+      window.removeEventListener("beforeunload", onUnload);
+      ch.close();
+    };
+  }, []);
+
+  const broadcastState = (patch) => {
     try {
-      sessionStorage.setItem("saifullah_seen_welcome_v3", "1");
+      channelRef.current?.postMessage({ type: "STATE", tabId: tabIdRef.current, ...patch });
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleToggleViewMode = () => {
+    runViewTransition(() => {
+      setViewMode((m) => {
+        const next = m === "engineer" ? "recruiter" : "engineer";
+        broadcastState({ viewMode: next });
+        return next;
+      });
+    });
+  };
+
+  const handleToggleMatrix = () => {
+    runViewTransition(() => {
+      setMatrixMode((m) => {
+        const next = !m;
+        broadcastState({ matrixMode: next });
+        return next;
+      });
+    });
+  };
+
+  const handleSetClusterState = (updater) => {
+    setClusterState((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      broadcastState({ clusterState: next });
+      return next;
+    });
+  };
+
+  const handleBroadcastPing = () => {
+    const stamp = new Date().toLocaleTimeString();
+    setLastSyncEvent(`Sent cluster ping from ${tabIdRef.current} at ${stamp}`);
+    try {
+      channelRef.current?.postMessage({ type: "PING", tabId: tabIdRef.current });
     } catch {
       // ignore
     }
@@ -113,11 +206,11 @@ function App() {
       <ScrollProgressRail />
       <PrintResume />
       <div className="no-print">
-        <AnimatedBackground matrixMode={matrixMode} />
+        <QuantumShaderBg matrixMode={matrixMode} />
       </div>
 
       <AnimatePresence mode="wait">
-        {showWelcome && <WelcomeScreen onLoadingComplete={handleWelcomeDone} />}
+        {showWelcome && <WelcomeScreen onLoadingComplete={() => setShowWelcome(false)} />}
       </AnimatePresence>
 
       <BrowserRouter>
@@ -127,14 +220,15 @@ function App() {
             element={
               <LandingPage
                 viewMode={viewMode}
-                onToggleViewMode={() =>
-                  setViewMode((m) => (m === "engineer" ? "recruiter" : "engineer"))
-                }
+                onToggleViewMode={handleToggleViewMode}
                 onOpenTerminal={() => setTerminalOpen(true)}
                 matrixMode={matrixMode}
-                onToggleMatrix={() => setMatrixMode((m) => !m)}
+                onToggleMatrix={handleToggleMatrix}
                 clusterState={clusterState}
-                setClusterState={setClusterState}
+                setClusterState={handleSetClusterState}
+                syncedTabs={syncedTabs}
+                onBroadcastPing={handleBroadcastPing}
+                lastSyncEvent={lastSyncEvent}
               />
             }
           />
@@ -161,9 +255,9 @@ function App() {
         <CommandTerminal
           isOpen={terminalOpen}
           onClose={() => setTerminalOpen(false)}
-          onToggleMatrix={() => setMatrixMode((m) => !m)}
+          onToggleMatrix={handleToggleMatrix}
           clusterState={clusterState}
-          setClusterState={setClusterState}
+          setClusterState={handleSetClusterState}
         />
         <div className="no-print">
           <SaifullahCopilot />

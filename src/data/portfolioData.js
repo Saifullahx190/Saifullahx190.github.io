@@ -22,7 +22,7 @@ export const PROFILE = {
     "I'm Md Abdur Rahman Saifullah, a 6th-semester Diploma in Engineering student in Computer Science and Technology (CST) from Bangladesh. I build native Android applications using Kotlin and Jetpack Compose alongside full-stack web platforms with React, Node.js, and Firebase — focusing on real-world utility, performance, and thoughtful user experiences.",
   quote:
     "Build tools that solve real everyday problems — fast, resilient, and crafted with care.",
-  avatar: "/avatar.svg",
+  avatar: "/profile.webp",
   // Drop your resume PDF in public/resume.pdf and set cvUrl to "/resume.pdf"
   cvUrl: "",
   experienceStartDate: "2023-06-01",
@@ -120,7 +120,7 @@ export const DEFAULT_PINNED_COMMENT = {
   user_name: "Md Abdur Rahman Saifullah",
   content:
     "Welcome to my portfolio! Feel free to explore my Android & web projects or drop a message below.",
-  profile_image: "/avatar.svg",
+  profile_image: "/profile.webp",
   is_pinned: true,
   created_at: "2026-12-28T00:00:00.000Z",
 };
