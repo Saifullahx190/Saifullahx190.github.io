@@ -3,7 +3,6 @@ import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
 import Swal from "sweetalert2";
-import axios from "axios";
 import { PROFILE } from "../data/portfolioData";
 
 const ContactPage = () => {
@@ -42,54 +41,50 @@ const ContactPage = () => {
     });
 
     try {
-      const formSubmitUrl = `https://formsubmit.co/${PROFILE.email}`;
-      const submitData = new FormData();
-      submitData.append("name", formData.name);
-      submitData.append("email", formData.email);
-      submitData.append("message", formData.message);
-      submitData.append("_subject", "New Message from Portfolio Website");
-      submitData.append("_captcha", "false");
-      submitData.append("_template", "table");
-
-      await axios.post(formSubmitUrl, submitData, {
-        headers: { "Content-Type": "multipart/form-data" },
+      const formSubmitUrl = `https://formsubmit.co/ajax/${PROFILE.email}`;
+      const response = await fetch(formSubmitUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`,
+          _replyto: formData.email,
+          _captcha: "false",
+          _template: "table",
+        }),
       });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === "false" || data.success === false) {
+        throw new Error(data.message || "Delivery failed");
+      }
 
       Swal.fire({
         title: "Sent!",
-        text: "Your message has been delivered successfully.",
+        text: "Your message has been delivered to Saifullah's inbox.",
         icon: "success",
         confirmButtonColor: "#6366f1",
         background: "#030014",
         color: "#ffffff",
-        timer: 2200,
+        timer: 2600,
         timerProgressBar: true,
       });
 
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      if (error.request && error.request.status === 0) {
-        Swal.fire({
-          title: "Sent!",
-          text: "Your message has been delivered successfully.",
-          icon: "success",
-          confirmButtonColor: "#6366f1",
-          background: "#030014",
-          color: "#ffffff",
-          timer: 2200,
-          timerProgressBar: true,
-        });
-        setFormData({ name: "", email: "", message: "" });
-      } else {
-        Swal.fire({
-          title: "Failed!",
-          text: "Something went wrong. Please try again or email me directly.",
-          icon: "error",
-          confirmButtonColor: "#6366f1",
-          background: "#030014",
-          color: "#ffffff",
-        });
-      }
+      Swal.fire({
+        title: "Could Not Send",
+        text: `Please try again or email directly at ${PROFILE.email}`,
+        icon: "error",
+        confirmButtonColor: "#6366f1",
+        background: "#030014",
+        color: "#ffffff",
+      });
     } finally {
       setIsSubmitting(false);
     }
