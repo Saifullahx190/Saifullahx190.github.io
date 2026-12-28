@@ -10,6 +10,7 @@ import {
   BadgeCheck,
   Sparkles,
   Database,
+  Brain,
 } from "lucide-react";
 import { runViewTransition } from "../utils/viewTransition";
 import { playClick } from "../utils/soundEngine";
@@ -23,6 +24,7 @@ const HypernovaLab = lazy(() => import("./HypernovaLab"));
 const CryptoLab = lazy(() => import("./CryptoLab"));
 const HolographicGitHubBay = lazy(() => import("./HolographicGitHubBay"));
 const ZenithBay = lazy(() => import("./ZenithBay"));
+const GenesisBay = lazy(() => import("./GenesisBay"));
 
 const BAYS = [
   { id: "android", label: "3-App Android", icon: Smartphone },
@@ -34,6 +36,7 @@ const BAYS = [
   { id: "physics", label: "Physics & FFT", icon: Orbit },
   { id: "crypto", label: "AES-256 Lab", icon: Lock },
   { id: "sql", label: "Live SQL & PDF", icon: Database },
+  { id: "vector", label: "Vector AI & Demo", icon: Brain },
 ];
 
 const EngineeringOSHub = ({
@@ -58,13 +61,13 @@ const EngineeringOSHub = ({
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            APEX V10 ZENITH • 9-BAY INTERACTIVE ENGINEERING OS
+            APEX V11 GENESIS • 10-BAY INTERACTIVE ENGINEERING OS
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#6366f1] to-[#c084fc]">
             Live Systems Command Center
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto mt-2">
-            Switch between 9 real browser-native engines—zero heavy bloat, only the active module mounts for locked 120Hz scrolling.
+            Switch between 10 real browser-native engines—zero heavy bloat, only the active module mounts for locked 120Hz scrolling.
           </p>
         </div>
 
@@ -121,6 +124,7 @@ const EngineeringOSHub = ({
           {activeBay === "physics" && <HypernovaLab />}
           {activeBay === "crypto" && <CryptoLab />}
           {activeBay === "sql" && <ZenithBay />}
+          {activeBay === "vector" && <GenesisBay />}
         </Suspense>
       </div>
     </section>
