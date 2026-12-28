@@ -61,6 +61,21 @@ const ARCHITECTURES = [
       { title: "StateGuard & Vault", role: "System Layer", icon: Smartphone, detail: "Dual-slot self-healing checkpoints, FLAG_SECURE Exam Vault, 4x2 widget, and PPU Lock tile." },
     ],
   },
+  {
+    id: "titil-dot-net",
+    name: "Titil Dot Net ISP",
+    badge: "ISP FIELD • HR • FIREBASE AI",
+    accent: "from-cyan-400 to-slate-400",
+    border: "border-cyan-500/30",
+    summary:
+      "Native Android ISP Field & HR operations app for TITIL.NET (Madhabpur) combining Wi-Fi blueprint mapping, sub-dealer wallets, and PTT comms.",
+    nodes: [
+      { title: "NetPulse Titanium UI", role: "Field UX", icon: Smartphone, detail: "Brushed Titanium Android interface featuring a 4-room interactive Wi-Fi blueprint mapper." },
+      { title: "Reseller & TJ Box", role: "ISP Engine", icon: Cpu, detail: "Sub-dealer wallet engine and optical TJ box field tracking for ISP technicians." },
+      { title: "Firebase AI + Check", role: "AI & Security", icon: ShieldCheck, detail: "Firebase AI Logic paired with Firebase App Check and unit-tested Firestore security rules." },
+      { title: "PTT & HR Dispatch", role: "Realtime Ops", icon: Zap, detail: "Push-to-Talk (PTT) technician trigger behavior and real-time HR/field task coordination." },
+    ],
+  },
 ];
 
 const ArchitectureLab = ({ clusterState, setClusterState }) => {

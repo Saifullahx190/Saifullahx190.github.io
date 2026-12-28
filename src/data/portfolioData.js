@@ -78,6 +78,22 @@ export const PROJECTS = [
       "4x2 home widget, Teletalk PPU Lock Quick Settings tile, and dynamic launcher shortcuts",
     ],
   },
+  {
+    id: 4,
+    Title: "Titil Dot Net — ISP Field & HR",
+    Description:
+      "Production Android ISP operations, field engineering, and HR platform built for TITIL.NET (Madhabpur) with a 4-room Wi-Fi blueprint mapper, sub-dealer reseller wallet, TJ box tracking, and Push-to-Talk (PTT).",
+    Img: "/projects/titil-dot-net.svg",
+    Link: "",
+    Github: "Private",
+    TechStack: ["Kotlin", "Jetpack Compose", "Firebase", "Firestore", "Firebase AI", "App Check"],
+    Features: [
+      "4-room interactive Wi-Fi blueprint mapper with Brushed Titanium NetPulse UI & Madhabpur TITIL.NET branding",
+      "Sub-dealer reseller wallet engine and TJ box fiber distribution management",
+      "Firebase AI Logic and Firebase App Check integration with tested Firestore security rules",
+      "Field technician Push-to-Talk (PTT) trigger workflow and ISP HR operations management",
+    ],
+  },
 ];
 
 // Add your certificate images inside public/certificates/ and list them here:

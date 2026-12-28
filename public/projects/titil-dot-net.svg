@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="tdn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#141e30"/>
+      <stop offset="100%" stop-color="#0b1320"/>
+    </linearGradient>
+    <linearGradient id="tdn-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#tdn-bg)"/>
+  <circle cx="670" cy="85" r="150" fill="#22d3ee" opacity="0.1"/>
+  <circle cx="130" cy="340" r="150" fill="#64748b" opacity="0.12"/>
+  <rect x="52" y="52" width="248" height="34" rx="17" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text x="176" y="74" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600" fill="#67e8f9">ANDROID • ISP FIELD &amp; HR</text>
+  <text x="52" y="155" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700" fill="#f8fafc">Titil Dot Net</text>
+  <text x="52" y="198" font-family="Inter, sans-serif" font-size="19" fill="#cbd5e1">4-Room Wi-Fi Blueprint Mapper • Sub-Dealer Wallet • PTT</text>
+  <rect x="52" y="242" width="110" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="107" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#a5f3fc">Kotlin</text>
+  <rect x="176" y="242" width="176" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="264" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#a5f3fc">Firebase AI + AppCheck</text>
+  <rect x="366" y="242" width="144" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="438" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#a5f3fc">NetPulse UI</text>
+  <text x="52" y="346" font-family="monospace" font-size="16" fill="url(#tdn-acc)">TITIL.NET Madhabpur • Brushed Titanium Architecture</text>
+</svg>

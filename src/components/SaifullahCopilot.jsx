@@ -11,6 +11,9 @@ const getReply = (query) => {
   if (q.includes("lost") || q.includes("modesty") || q.includes("play")) {
     return "Lost Modesty (lostmodesty.org) is Saifullah's native Android reading & habit-sanctuary app built with Kotlin, Jetpack Compose, Room, and Firebase. It includes a 365-day habit heatmap, OLED circadian themes, and automated GitHub Actions signed AAB releases.";
   }
+  if (q.includes("titil") || q.includes("isp") || q.includes("wifi") || q.includes("reseller")) {
+    return "Titil Dot Net is Saifullah's native Android ISP Field & HR app built for TITIL.NET (Madhabpur) with Kotlin, Jetpack Compose, Firebase AI Logic, App Check, a 4-room Wi-Fi blueprint mapper, sub-dealer reseller wallet, TJ box tracking, and Push-to-Talk (PTT).";
+  }
   if (q.includes("teletalk") || q.includes("ussd") || q.includes("telecom")) {
     return "My Teletalk Redesign is an offline-first Kotlin & Jetpack Compose Android companion featuring a 30-day Account Digital Twin, Banglish smart search, SHA-256 signed deep links, and Zero-Signal USSD/SMS fallback (*111# / 16222).";
   }
