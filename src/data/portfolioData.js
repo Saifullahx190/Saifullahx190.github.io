@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: "Saifullah",
+  name: "Md Abdur Rahman Saifullah",
   brandName: "Saifullah",
   handle: "Saifullahx190",
   siteUrl: "https://saifullahx190.github.io",
@@ -19,7 +19,7 @@ export const PROFILE = {
   heroTechChips: ["Kotlin", "Jetpack Compose", "React", "Node.js", "Firebase"],
   aboutTagline: "Crafting resilient Android & web experiences",
   aboutBio:
-    "I'm Saifullah, a 6th-semester Diploma in Engineering student in Computer Science and Technology (CST) from Bangladesh. I build native Android applications using Kotlin and Jetpack Compose alongside full-stack web platforms with React, Node.js, and Firebase — focusing on real-world utility, performance, and thoughtful user experiences.",
+    "I'm Md Abdur Rahman Saifullah, a 6th-semester Diploma in Engineering student in Computer Science and Technology (CST) from Bangladesh. I build native Android applications using Kotlin and Jetpack Compose alongside full-stack web platforms with React, Node.js, and Firebase — focusing on real-world utility, performance, and thoughtful user experiences.",
   quote:
     "Build tools that solve real everyday problems — fast, resilient, and crafted with care.",
   avatar: "/avatar.svg",
@@ -101,7 +101,7 @@ export const TECH_STACKS = [
 
 export const DEFAULT_PINNED_COMMENT = {
   id: "pinned-welcome",
-  user_name: "Saifullah",
+  user_name: "Md Abdur Rahman Saifullah",
   content:
     "Welcome to my portfolio! Feel free to explore my Android & web projects or drop a message below.",
   profile_image: "/avatar.svg",
