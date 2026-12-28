@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
 import { Helmet } from "react-helmet-async"
 import { Github, Mail, ExternalLink, Globe, Sparkles } from "lucide-react"
-import AOS from 'aos'
-import 'aos/dist/aos.css'
 import { PROFILE } from "../data/portfolioData"
 
 const StatusBadge = memo(() => (
@@ -94,10 +92,7 @@ const Home = () => {
 
   useEffect(() => {
     const initAOS = () => {
-      AOS.init({
-        once: true,
-        offset: 10,
-      });
+      
     };
 
     initAOS();

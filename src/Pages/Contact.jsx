@@ -3,8 +3,6 @@ import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
 import Swal from "sweetalert2";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import axios from "axios";
 import { PROFILE } from "../data/portfolioData";
 
@@ -17,7 +15,7 @@ const ContactPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    AOS.init({ once: false });
+    
   }, []);
 
   const handleChange = (e) => {

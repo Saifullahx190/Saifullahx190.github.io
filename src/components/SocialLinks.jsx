@@ -1,7 +1,5 @@
 import { useEffect } from "react";
 import { Github, Mail, Globe, Smartphone, ExternalLink } from "lucide-react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import PresenceWidget from "./PresenceWidget";
 import { PROFILE } from "../data/portfolioData";
 
@@ -50,7 +48,7 @@ const SocialLinks = () => {
   const otherLinks = socialLinks.filter((link) => !link.isPrimary);
 
   useEffect(() => {
-    AOS.init({ offset: 10 });
+    
   }, []);
 
   return (

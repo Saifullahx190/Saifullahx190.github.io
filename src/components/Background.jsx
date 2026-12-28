@@ -59,7 +59,9 @@ const AnimatedBackground = ({ matrixMode = false }) => {
     window.addEventListener("mouseleave", handleMouseLeave);
     window.addEventListener("click", handleClick);
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const draw = () => {
+      if (document.hidden || reducedMotion) { animId = requestAnimationFrame(draw); return; }
       if (matrixMode) {
         ctx.fillStyle = "rgba(3, 0, 20, 0.14)";
         ctx.fillRect(0, 0, width, height);

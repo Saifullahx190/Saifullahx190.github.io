@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { MessageCircle, UserCircle2, Loader2, AlertCircle, Send, ImagePlus, X, Pin } from 'lucide-react';
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { supabase, isSupabaseConfigured } from '../supabase';
 import { DEFAULT_PINNED_COMMENT } from '../data/portfolioData';
 
@@ -227,7 +225,7 @@ const Komentar = () => {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        AOS.init({ once: false, duration: 1000 });
+        
     }, []);
 
     useEffect(() => {
@@ -409,12 +407,7 @@ const Komentar = () => {
                     )}
                 </div>
             </div>
-            <style jsx>{`
-                .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-                .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 6px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 6px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
-            `}</style>
+            
         </div>
     );
 };

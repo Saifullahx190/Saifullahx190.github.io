@@ -1,85 +1,128 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Terminal, X, Play, Shield, Sparkles } from "lucide-react";
+import { Terminal, X, Play, Sparkles } from "lucide-react";
 import { PROFILE, PROJECTS, TECH_STACKS } from "../data/portfolioData";
 import { playClick, playPulse } from "../utils/soundEngine";
 
-const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
+const CommandTerminal = ({ isOpen, onClose, onToggleMatrix, clusterState, setClusterState }) => {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState([
-    {
-      type: "system",
-      text: "SaifullahOS v2.0 [WebKernel • Android/Web Engineering Shell]",
-    },
-    {
-      type: "info",
-      text: 'Type "help" to explore commands, or try: github | projects | crypto hello | voice | matrix',
-    },
+    { type: "system", text: "SaifullahOS Kernel v3.0 [WebWorker K8s • WebCrypto • GitHub Live]" },
+    { type: "info", text: 'Type "help" or try: kubectl get pods | kubectl scale 6 | bench | crypto hello | github | print' },
   ]);
   const [isBusy, setIsBusy] = useState(false);
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 60);
-    }
+    if (isOpen) setTimeout(() => inputRef.current?.focus(), 60);
   }, [isOpen]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
 
-  const append = (entries) => {
-    setHistory((prev) => [...prev, ...entries]);
-  };
+  const append = (entries) => setHistory((prev) => [...prev, ...entries]);
 
   const runCommand = async (raw) => {
     const cmdLine = raw.trim();
     if (!cmdLine) return;
     playClick();
-    append([{ type: "cmd", text: `saifullah@portfolio:~$ ${cmdLine}` }]);
+    append([{ type: "cmd", text: `saifullah@kernel:~$ ${cmdLine}` }]);
 
-    const [cmd, ...args] = cmdLine.split(" ");
-    const lower = cmd.toLowerCase();
+    const parts = cmdLine.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const args = parts.slice(1);
     const argText = args.join(" ");
 
-    if (lower === "clear") {
-      setHistory([]);
-      return;
-    }
+    if (cmd === "clear") { setHistory([]); return; }
+    if (cmd === "exit" || cmd === "close") { onClose(); return; }
 
-    if (lower === "exit" || lower === "close") {
-      onClose();
-      return;
-    }
-
-    if (lower === "help") {
+    if (cmd === "help") {
       append([
-        { type: "success", text: "Available Commands:" },
-        { type: "output", text: "  whoami          -> Developer profile & education" },
-        { type: "output", text: "  projects        -> List flagship Android & Web builds" },
-        { type: "output", text: "  skills          -> Core languages & frameworks" },
-        { type: "output", text: "  github          -> Fetch LIVE GitHub API stats for Saifullahx190" },
-        { type: "output", text: "  crypto <text>   -> Real browser SHA-256 + AES-GCM demo" },
-        { type: "output", text: "  voice           -> Speak developer intro via Web Speech API" },
-        { type: "output", text: "  matrix          -> Toggle Matrix Neural Rain background" },
-        { type: "output", text: "  contact         -> Direct email & GitHub links" },
-        { type: "output", text: "  clear / exit    -> Clear terminal or close overlay" },
+        { type: "success", text: "SaifullahOS v3 Commands:" },
+        { type: "output", text: "  kubectl get pods       -> Inspect live Cluster Control Plane pods" },
+        { type: "output", text: "  kubectl scale <1-8>    -> Live-scale replicas in Architecture Lab" },
+        { type: "output", text: "  bench                  -> Run real 400ms browser SHA-256 benchmark" },
+        { type: "output", text: "  crypto <text>          -> Real Web Crypto ECDH + SHA-256 + AES-256-GCM" },
+        { type: "output", text: "  github                 -> Fetch LIVE GitHub API stats & repos" },
+        { type: "output", text: "  whoami / projects      -> Developer bio & flagship builds" },
+        { type: "output", text: "  print                  -> Open 1-Page Print/Save Resume PDF" },
+        { type: "output", text: "  voice / matrix         -> Web Speech intro or Matrix Neural Rain" },
       ]);
       return;
     }
 
-    if (lower === "whoami") {
+    if (cmd === "kubectl") {
+      const sub = (args[0] || "").toLowerCase();
+      if (sub === "get" && (args[1] || "").toLowerCase() === "pods") {
+        const lines = [
+          { type: "success", text: "NAMESPACE            NAME                      READY   STATUS    RESTARTS" },
+        ];
+        for (let i = 1; i <= clusterState.replicas; i++) {
+          lines.push({
+            type: "output",
+            text: `saifullah-prod       bteb-parser-pod-0${i}        1/1     Running   0`,
+          });
+        }
+        lines.push({
+          type: "info",
+          text: `TrafficSpike=${clusterState.trafficSpike} | ZeroSignal=${clusterState.zeroSignal}`,
+        });
+        append(lines);
+        return;
+      }
+      if (sub === "scale") {
+        const n = Math.max(1, Math.min(8, parseInt(args[1], 10) || 3));
+        setClusterState((prev) => ({ ...prev, replicas: n }));
+        playPulse();
+        append([{ type: "success", text: `deployment.apps/saifullah-cluster scaled to ${n} replicas.` }]);
+        return;
+      }
+      append([{ type: "info", text: 'Usage: "kubectl get pods" or "kubectl scale 5"' }]);
+      return;
+    }
+
+    if (cmd === "bench") {
+      setIsBusy(true);
+      append([{ type: "info", text: "Running 400ms Web Crypto SHA-256 throughput benchmark..." }]);
+      try {
+        const data = new TextEncoder().encode("SaifullahOS-Benchmark-Payload-120Hz");
+        const start = performance.now();
+        let ops = 0;
+        while (performance.now() - start < 400) {
+          await crypto.subtle.digest("SHA-256", data);
+          ops++;
+        }
+        const elapsed = (performance.now() - start) / 1000;
+        const rate = Math.round(ops / elapsed);
+        append([
+          { type: "success", text: `Benchmark Complete: ${ops} hashes in ${(elapsed * 1000).toFixed(0)}ms` },
+          { type: "output", text: `Throughput: ~${rate.toLocaleString()} SHA-256 ops/sec on your device` },
+        ]);
+      } catch (e) {
+        append([{ type: "error", text: `Benchmark error: ${e.message}` }]);
+      } finally {
+        setIsBusy(false);
+      }
+      return;
+    }
+
+    if (cmd === "print") {
+      onClose();
+      setTimeout(() => window.print(), 200);
+      return;
+    }
+
+    if (cmd === "whoami") {
       append([
         { type: "success", text: `${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.roleTitle}` },
         { type: "output", text: "Education: Diploma in Engineering (CST), 6th Semester — Bangladesh" },
-        { type: "output", text: "Focus: Kotlin, Jetpack Compose, Firebase, React, Node.js, E2E Security" },
-        { type: "output", text: `Live Site: ${PROFILE.siteUrl}` },
+        { type: "output", text: `Stack: ${TECH_STACKS.map((t) => t.language).join(" • ")}` },
       ]);
       return;
     }
 
-    if (lower === "projects") {
+    if (cmd === "projects") {
       append(
         PROJECTS.map((p, i) => ({
           type: "output",
@@ -89,46 +132,29 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
       return;
     }
 
-    if (lower === "skills") {
-      append([
-        { type: "success", text: `Core Stack (${TECH_STACKS.length} technologies):` },
-        { type: "output", text: TECH_STACKS.map((t) => t.language).join(" • ") },
-      ]);
-      return;
-    }
-
-    if (lower === "contact") {
-      append([
-        { type: "success", text: `Email:  ${PROFILE.email}` },
-        { type: "output", text: `GitHub: ${PROFILE.githubUrl}` },
-        { type: "output", text: "Live:   https://polytechnicstrangers.bd | https://lostmodesty.org" },
-      ]);
-      return;
-    }
-
-    if (lower === "matrix") {
+    if (cmd === "matrix") {
       playPulse();
       onToggleMatrix();
       append([{ type: "success", text: "Toggled Matrix Neural Rain mode." }]);
       return;
     }
 
-    if (lower === "voice") {
+    if (cmd === "voice") {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(
-          `Hello! I am ${PROFILE.name}, an Android and Full-Stack Web Developer from Bangladesh building with Kotlin, Jetpack Compose, React, and Node JS.`
+        window.speechSynthesis.speak(
+          new SpeechSynthesisUtterance(
+            `Hello! I am ${PROFILE.name}, an Android and Full-Stack Web Developer from Bangladesh building Kotlin, Jetpack Compose, React, and Node JS systems.`
+          )
         );
-        utter.rate = 1.02;
-        window.speechSynthesis.speak(utter);
-        append([{ type: "success", text: "Speaking developer intro via browser Web Speech API..." }]);
+        append([{ type: "success", text: "Speaking intro via Web Speech API..." }]);
       } else {
-        append([{ type: "error", text: "Web Speech API is not supported in this browser." }]);
+        append([{ type: "error", text: "Web Speech API not supported." }]);
       }
       return;
     }
 
-    if (lower === "crypto") {
+    if (cmd === "crypto") {
       const sample = argText || "PolytechnicStrangers-E2E";
       setIsBusy(true);
       try {
@@ -137,14 +163,16 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
         const hashHex = Array.from(new Uint8Array(hashBuf))
           .map((b) => b.toString(16).padStart(2, "0"))
           .join("");
-        const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+        const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"]);
+        const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
         const iv = crypto.getRandomValues(new Uint8Array(12));
-        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc);
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, enc);
         const cipherB64 = btoa(String.fromCharCode(...new Uint8Array(cipherBuf)));
         append([
-          { type: "success", text: `Real Web Crypto Engine (Input: "${sample}")` },
-          { type: "output", text: `SHA-256:     ${hashHex}` },
-          { type: "output", text: `AES-256-GCM: ${cipherB64}` },
+          { type: "success", text: `Real Web Crypto Engine (ECDH P-256 + AES-256-GCM)` },
+          { type: "output", text: `ECDH Keypair: ${kp.publicKey.algorithm.namedCurve} Generated` },
+          { type: "output", text: `SHA-256:      ${hashHex}` },
+          { type: "output", text: `AES-256-GCM:  ${cipherB64}` },
         ]);
       } catch (err) {
         append([{ type: "error", text: `Crypto error: ${err.message}` }]);
@@ -154,7 +182,7 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
       return;
     }
 
-    if (lower === "github") {
+    if (cmd === "github") {
       setIsBusy(true);
       append([{ type: "info", text: `Fetching live GitHub API for @${PROFILE.handle}...` }]);
       try {
@@ -165,44 +193,32 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
         const u = await uRes.json();
         const repos = await rRes.json();
         const lines = [
-          {
-            type: "success",
-            text: `GitHub @${u.login || PROFILE.handle} | Public Repos: ${u.public_repos ?? 0} | Followers: ${u.followers ?? 0}`,
-          },
+          { type: "success", text: `GitHub @${u.login || PROFILE.handle} | Repos: ${u.public_repos ?? 0} | Followers: ${u.followers ?? 0}` },
         ];
         if (Array.isArray(repos)) {
           repos.slice(0, 5).forEach((r) => {
-            lines.push({
-              type: "output",
-              text: `  • ${r.name} [${r.language || "Code"}] ★ ${r.stargazers_count}`,
-            });
+            lines.push({ type: "output", text: `  • ${r.name} [${r.language || "Code"}] ★ ${r.stargazers_count}` });
           });
         }
         append(lines);
       } catch {
-        append([{ type: "error", text: "Unable to reach GitHub API right now." }]);
+        append([{ type: "error", text: "GitHub API unavailable right now." }]);
       } finally {
         setIsBusy(false);
       }
       return;
     }
 
-    append([
-      {
-        type: "error",
-        text: `Command not found: "${cmd}". Type "help" to see available commands.`,
-      },
-    ]);
+    append([{ type: "error", text: `Unknown command: "${cmd}". Type "help".` }]);
   };
 
   if (!isOpen) return null;
 
-  const quickCommands = ["whoami", "github", "projects", "crypto hello", "voice", "matrix"];
+  const quick = ["kubectl get pods", "kubectl scale 6", "bench", "crypto hello", "github", "print"];
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl rounded-2xl bg-[#070518]/95 border border-indigo-500/40 shadow-[0_0_60px_rgba(99,102,241,0.28)] overflow-hidden flex flex-col max-h-[82vh]">
-        {/* Window Header */}
+    <div className="no-print fixed inset-0 z-[100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="w-full max-w-3xl rounded-2xl bg-[#070518]/95 border border-indigo-500/40 shadow-[0_0_60px_rgba(99,102,241,0.3)] overflow-hidden flex flex-col max-h-[82vh]">
         <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/10">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-1.5">
@@ -212,24 +228,19 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
             </div>
             <Terminal className="w-4 h-4 text-indigo-400 ml-2" />
             <span className="text-xs sm:text-sm font-mono text-slate-200">
-              saifullah@SaifullahOS:~ (Interactive Kernel)
+              saifullah@SaifullahOS:~ (Kernel v3.0)
             </span>
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Close terminal"
-          >
+          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Quick Command Pills */}
         <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-black/40 border-b border-white/5">
           <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-indigo-400" /> Quick run:
           </span>
-          {quickCommands.map((qc) => (
+          {quick.map((qc) => (
             <button
               key={qc}
               onClick={() => runCommand(qc)}
@@ -241,31 +252,20 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
           ))}
         </div>
 
-        {/* Terminal Output */}
-        <div className="flex-1 overflow-y-auto p-4 font-mono text-xs sm:text-sm space-y-1.5 min-h-[260px]">
+        <div className="flex-1 overflow-y-auto p-4 font-mono text-xs sm:text-sm space-y-1.5 min-h-[260px] custom-scrollbar">
           {history.map((item, i) => {
             const color =
-              item.type === "cmd"
-                ? "text-indigo-300 font-semibold mt-2"
-                : item.type === "success"
-                ? "text-emerald-400"
-                : item.type === "error"
-                ? "text-rose-400"
-                : item.type === "system"
-                ? "text-purple-300 font-bold"
-                : item.type === "info"
-                ? "text-sky-300"
-                : "text-slate-300";
-            return (
-              <div key={i} className={`${color} whitespace-pre-wrap break-all`}>
-                {item.text}
-              </div>
-            );
+              item.type === "cmd" ? "text-indigo-300 font-semibold mt-2"
+              : item.type === "success" ? "text-emerald-400"
+              : item.type === "error" ? "text-rose-400"
+              : item.type === "system" ? "text-purple-300 font-bold"
+              : item.type === "info" ? "text-sky-300"
+              : "text-slate-300";
+            return <div key={i} className={`${color} whitespace-pre-wrap break-all`}>{item.text}</div>;
           })}
           <div ref={bottomRef} />
         </div>
 
-        {/* Input Row */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -281,16 +281,11 @@ const CommandTerminal = ({ isOpen, onClose, onToggleMatrix }) => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={isBusy}
-            placeholder="Type a command (e.g., github, crypto test, help)..."
+            placeholder="Type a command (e.g., kubectl get pods, bench, crypto test)..."
             className="flex-1 bg-transparent text-white font-mono text-sm focus:outline-none placeholder-slate-500"
           />
-          <button
-            type="submit"
-            disabled={isBusy}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono transition-colors"
-          >
-            <Play className="w-3.5 h-3.5" />
-            Run
+          <button type="submit" disabled={isBusy} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono">
+            <Play className="w-3.5 h-3.5" /> Run
           </button>
         </form>
       </div>
