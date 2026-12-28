@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="lm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090714"/>
+      <stop offset="50%" stop-color="#1e1538"/>
+      <stop offset="100%" stop-color="#170f26"/>
+    </linearGradient>
+    <linearGradient id="lm-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#lm-bg)"/>
+  <circle cx="650" cy="95" r="150" fill="#f59e0b" opacity="0.09"/>
+  <circle cx="140" cy="330" r="160" fill="#a855f7" opacity="0.1"/>
+  <rect x="52" y="52" width="215" height="34" rx="17" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="159" y="74" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="600" fill="#fcd34d">ANDROID • GOOGLE PLAY</text>
+  <text x="52" y="155" font-family="Poppins, sans-serif" font-size="46" font-weight="700" fill="#f8fafc">Lost Modesty</text>
+  <text x="52" y="198" font-family="Poppins, sans-serif" font-size="19" fill="#cbd5e1">Reading Sanctuary • 365-Day Habit Heatmap • OLED UI</text>
+  <rect x="52" y="242" width="110" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="107" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#fde68a">Kotlin</text>
+  <rect x="176" y="242" width="166" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="259" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#fde68a">Jetpack Compose</text>
+  <rect x="356" y="242" width="150" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="431" y="265" text-anchor="middle" font-family="monospace" font-size="14" fill="#fde68a">Room + Firebase</text>
+  <text x="52" y="346" font-family="monospace" font-size="16" fill="url(#lm-gold)">lostmodesty.org • GitHub Actions Signed AAB</text>
+</svg>

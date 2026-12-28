@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="k-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F52FF"/>
+      <stop offset="50%" stop-color="#C711E1"/>
+      <stop offset="100%" stop-color="#E44857"/>
+    </linearGradient>
+  </defs>
+  <polygon points="16,16 112,16 64,64 112,112 16,112" fill="url(#k-grad)"/>
+</svg>

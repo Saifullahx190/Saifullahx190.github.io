@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saifullahx190.github.io/sitemap.xml

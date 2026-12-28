@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0c29"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#030014"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#030014" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="180" r="170" fill="url(#glow)"/>
+  <circle cx="200" cy="200" r="158" fill="none" stroke="url(#accent)" stroke-width="2" stroke-dasharray="8 8" opacity="0.45"/>
+  <circle cx="200" cy="200" r="130" fill="#0b0820" stroke="url(#accent)" stroke-width="3" opacity="0.9"/>
+  <text x="200" y="226" text-anchor="middle" font-family="Poppins, Inter, system-ui, sans-serif" font-size="118" font-weight="700" fill="url(#accent)">S</text>
+  <text x="200" y="286" text-anchor="middle" font-family="monospace" font-size="16" fill="#cbd5e1" letter-spacing="3">&lt;SAIFULLAH /&gt;</text>
+</svg>
