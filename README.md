@@ -1,9 +1,9 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:030014,45:4f46e5,100:a855f7&height=210&section=header&text=SAIFULLAH%20OS&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Md%20Abdur%20Rahman%20Saifullah%20%E2%80%A2%20Android%20%26%20Full-Stack%20Architect&descAlignY=62&descSize=16" alt="Saifullah OS Banner" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:030014,50:4f46e5,100:a855f7&height=200&section=header&text=SAIFULLAH%20OS&fontSize=54&fontColor=ffffff&fontAlignY=38&desc=Md%20Abdur%20Rahman%20Saifullah%20-%20Android%20%26%20Full-Stack%20Developer&descAlignY=62&descSize=16" alt="Saifullah OS Banner" />
 
 <a href="https://saifullahx190.github.io">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Welcome+to+SaifullahOS+v15.2+%E2%80%94+120Hz+Engineering+Portfolio;14-Bay+Browser-Native+OS%3A+WASM+%E2%80%A2+WebGL2+%E2%80%A2+WebRTC+%E2%80%A2+OPFS;Kotlin+%26+Jetpack+Compose+%E2%80%A2+React+%26+Node.js+%E2%80%A2+Zero+Bloat;Live+Now+at+https%3A%2F%2Fsaifullahx190.github.io" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Welcome+to+SaifullahOS+v15.2+%E2%80%94+120Hz+Engineering+Portfolio;14-Bay+Browser-Native+OS%3A+WASM+%E2%80%A2+WebGL2+%E2%80%A2+WebRTC+%E2%80%A2+OPFS;Kotlin+%26+Jetpack+Compose+%E2%80%A2+React+%26+Node.js+%E2%80%A2+Zero+Bloat;Live+Now+at+saifullahx190.github.io" alt="Typing SVG" />
 </a>
 
 <p>
@@ -23,16 +23,16 @@
 
 </div>
 
-```bash
-┌─────────────────────────────────────────────────────────────────────────┐
-│  SAIFULLAH_OS KERNEL v15.2  •  ONLINE @ [https://saifullahx190.github.io](https://saifullahx190.github.io) │
-├─────────────────────────────────────────────────────────────────────────┤
-│  ENGINEER   : Md Abdur Rahman Saifullah (@Saifullahx190)                │
-│  FOCUS      : Native Android (Kotlin/Compose) + Full-Stack Systems      │
-│  PAYLOAD    : ~288 KB Total Source • 0 MUI • 0 AOS • 120Hz Locked       │
-│  ENGINES    : 14 Live Browser-Native Bays (WASM, WebGL2, WebRTC, OPFS)  │
-│  SHORTCUT   : Press [Ctrl + K] on live site to boot SaifullahOS Shell   │
-└─────────────────────────────────────────────────────────────────────────┘
+```text
++-------------------------------------------------------------------------+
+|  SAIFULLAH_OS KERNEL v15.2  •  LIVE @ saifullahx190.github.io           |
++-------------------------------------------------------------------------+
+|  ENGINEER   : Md Abdur Rahman Saifullah (@Saifullahx190)                |
+|  FOCUS      : Native Android (Kotlin/Compose) + Full-Stack Systems      |
+|  PAYLOAD    : ~288 KB Source • 0 MUI • 0 AOS • 120Hz Locked             |
+|  ENGINES    : 14 Live Browser-Native Bays (WASM, WebGL2, WebRTC, OPFS)  |
+|  SHORTCUT   : Press [Ctrl + K] on live site to boot SaifullahOS Shell   |
++-------------------------------------------------------------------------+
 ```
 
 ---
@@ -93,11 +93,13 @@ flowchart LR
 
 ---
 
-## 📊 Live GitHub Telemetry
+## 📊 Live Repository & Profile Telemetry
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Saifullahx190&show_icons=true&theme=tokyonight&bg_color=07051a&title_color=38bdf8&icon_color=a855f7&text_color=e2e8f0&border_color=312e81&border_radius=14" alt="Saifullah GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Saifullahx190&layout=compact&theme=tokyonight&bg_color=07051a&title_color=38bdf8&text_color=e2e8f0&border_color=312e81&border_radius=14" alt="Top Languages" />
+  <img src="https://img.shields.io/github/last-commit/Saifullahx190/Saifullahx190.github.io?style=for-the-badge&color=6366f1&labelColor=0b0824" alt="Last Commit" />
+  <img src="https://img.shields.io/github/repo-size/Saifullahx190/Saifullahx190.github.io?style=for-the-badge&color=38bdf8&labelColor=0b0824" alt="Repo Size" />
+  <img src="https://img.shields.io/github/followers/Saifullahx190?style=for-the-badge&color=a855f7&labelColor=0b0824" alt="GitHub Followers" />
+  <img src="https://img.shields.io/github/deployments/Saifullahx190/Saifullahx190.github.io/github-pages?style=for-the-badge&label=PAGES_DEPLOY&color=10b981&labelColor=0b0824" alt="Deploy Status" />
 </div>
 
 ---
