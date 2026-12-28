@@ -8,18 +8,11 @@ import PrintResume from "./components/PrintResume";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import QuantumShaderBg from "./components/QuantumShaderBg";
-import LiveTelemetryBar from "./components/LiveTelemetryBar";
-const ArchitectureLab = lazy(() => import("./components/ArchitectureLab"));
-const AndroidLiveStage = lazy(() => import("./components/AndroidLiveStage"));
-const CryptoLab = lazy(() => import("./components/CryptoLab"));
-const DistributedLab = lazy(() => import("./components/DistributedLab"));
-const QuantumSystemsDeck = lazy(() => import("./components/QuantumSystemsDeck"));
-const SingularityLab = lazy(() => import("./components/SingularityLab"));
-const HypernovaLab = lazy(() => import("./components/HypernovaLab"));
-import QuickJumpDock from "./components/QuickJumpDock";
 import MagneticSpotlight from "./components/MagneticSpotlight";
+import LiveTelemetryBar from "./components/LiveTelemetryBar";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
+import QuickJumpDock from "./components/QuickJumpDock";
 import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 import WelcomeScreen from "./Pages/WelcomeScreen";
@@ -29,6 +22,7 @@ import Login from "./Pages/Login";
 import Dashboard from "./Pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+const EngineeringOSHub = lazy(() => import("./components/EngineeringOSHub"));
 const Portofolio = lazy(() => import("./Pages/Portofolio"));
 const ContactPage = lazy(() => import("./Pages/Contact"));
 const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
@@ -63,17 +57,15 @@ const LandingPage = ({
     <About />
     {viewMode === "engineer" && (
       <Suspense fallback={<div className="h-32" />}>
-        <ArchitectureLab clusterState={clusterState} setClusterState={setClusterState} />
-        <AndroidLiveStage />
-        <CryptoLab />
-        <DistributedLab
+        <EngineeringOSHub
+          clusterState={clusterState}
+          setClusterState={setClusterState}
           syncedTabs={syncedTabs}
           onBroadcastPing={onBroadcastPing}
           lastSyncEvent={lastSyncEvent}
+          onOpenTerminal={onOpenTerminal}
+          onToggleMatrix={onToggleMatrix}
         />
-        <QuantumSystemsDeck onOpenTerminal={onOpenTerminal} onToggleMatrix={onToggleMatrix} />
-        <SingularityLab />
-        <HypernovaLab />
       </Suspense>
     )}
     <Suspense fallback={<div className="h-24" />}>
@@ -91,7 +83,6 @@ const ProjectPageLayout = () => (
       <ProjectDetails />
     </Suspense>
     <Footer />
-    <QuickJumpDock onOpenTerminal={onOpenTerminal} />
   </div>
 );
 
