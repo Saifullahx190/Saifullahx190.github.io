@@ -1,16 +1,30 @@
 <div align="center">
 
-# ⚡ Md Abdur Rahman Saifullah — Engineering Portfolio OS
+<h1>⚡ Md Abdur Rahman Saifullah — Engineering Portfolio OS</h1>
 
-**Android & Full-Stack Web Developer • Built for 120Hz Speed, Zero Bloat & Browser-Native Systems**
+<p><strong>Android &amp; Full-Stack Web Developer • Built for 120Hz Speed, Zero Bloat &amp; Browser-Native Systems</strong></p>
 
-[[https://img.shields.io/badge/LIVE_DEMO-saifullahx190.github.io-6366f1?style=for-the-badge&logo=vercel&logoColor=white]](https://saifullahx190.github.io)
-[[https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB]](https://react.dev)
-[[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white]](https://vitejs.dev)
-[[https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white]](https://webassembly.org)
-[[https://img.shields.io/badge/GitHub_Pages-CI%2FCD-10b981?style=for-the-badge&logo=github&logoColor=white]](https://saifullahx190.github.io)
+<p>
+  <a href="https://saifullahx190.github.io">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-saifullahx190.github.io-6366f1?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Portfolio" />
+  </a>
+  <a href="https://react.dev">
+    <img src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18" />
+  </a>
+  <a href="https://vitejs.dev">
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  </a>
+  <a href="https://webassembly.org">
+    <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly" />
+  </a>
+  <a href="https://saifullahx190.github.io">
+    <img src="https://img.shields.io/badge/GitHub_Pages-CI%2FCD-10b981?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages" />
+  </a>
+</p>
 
-👉 **[Explore the Live Portfolio → https://saifullahx190.github.io](https://saifullahx190.github.io)**
+<p>
+  👉 <a href="https://saifullahx190.github.io"><strong>Explore the Live Portfolio → https://saifullahx190.github.io</strong></a>
+</p>
 
 </div>
 
