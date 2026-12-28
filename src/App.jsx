@@ -190,6 +190,15 @@ function App() {
   };
 
   useEffect(() => {
+    const baseTitle = "Md Abdur Rahman Saifullah — Portfolio";
+    const onVis = () => {
+      document.title = document.hidden ? "⚡ Come back — Saifullah OS" : baseTitle;
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
