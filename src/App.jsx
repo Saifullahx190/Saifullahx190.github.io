@@ -14,6 +14,8 @@ import AndroidLiveStage from "./components/AndroidLiveStage";
 import CryptoLab from "./components/CryptoLab";
 import DistributedLab from "./components/DistributedLab";
 import QuantumSystemsDeck from "./components/QuantumSystemsDeck";
+import SingularityLab from "./components/SingularityLab";
+import QuickJumpDock from "./components/QuickJumpDock";
 import MagneticSpotlight from "./components/MagneticSpotlight";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
@@ -69,6 +71,7 @@ const LandingPage = ({
           lastSyncEvent={lastSyncEvent}
         />
         <QuantumSystemsDeck onOpenTerminal={onOpenTerminal} onToggleMatrix={onToggleMatrix} />
+        <SingularityLab />
       </>
     )}
     <Suspense fallback={<div className="h-24" />}>
@@ -76,6 +79,7 @@ const LandingPage = ({
       <ContactPage />
     </Suspense>
     <Footer />
+    <QuickJumpDock onOpenTerminal={onOpenTerminal} />
   </div>
 );
 
@@ -85,6 +89,7 @@ const ProjectPageLayout = () => (
       <ProjectDetails />
     </Suspense>
     <Footer />
+    <QuickJumpDock onOpenTerminal={onOpenTerminal} />
   </div>
 );
 
