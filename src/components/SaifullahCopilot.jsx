@@ -68,9 +68,9 @@ const SaifullahCopilot = () => {
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 max-w-[calc(100vw-2rem)]">
       {open ? (
-        <div className="w-[340px] sm:w-[370px] rounded-2xl bg-[#09061d]/95 backdrop-blur-xl border border-indigo-500/40 shadow-[0_0_40px_rgba(99,102,241,0.3)] overflow-hidden flex flex-col">
+        <div className="w-[calc(100vw-2rem)] max-w-[370px] rounded-2xl bg-[#09061d]/95 backdrop-blur-xl border border-indigo-500/40 shadow-[0_0_40px_rgba(99,102,241,0.3)] overflow-hidden flex flex-col">
           <div className="px-4 py-3 bg-gradient-to-r from-[#6366f1]/25 to-[#a855f7]/25 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-indigo-500/30">

@@ -7,54 +7,54 @@ const LOCAL_COMMENTS_KEY = "saifullah_portfolio_comments_v1";
 
 const Comment = memo(({ comment, formatDate, isPinned = false }) => (
     <div 
-        className={`px-4 pt-4 pb-2 rounded-xl border transition-all group hover:shadow-lg hover:-translate-y-0.5 ${
+        className={`p-3.5 sm:p-4 rounded-xl border overflow-hidden transition-all group hover:shadow-lg hover:-translate-y-0.5 ${
             isPinned 
                 ? 'bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/30 hover:bg-gradient-to-r hover:from-indigo-500/15 hover:to-purple-500/15' 
                 : 'bg-white/5 border-white/10 hover:bg-white/10'
         }`}
     >
         {isPinned && (
-            <div className="flex items-center gap-2 mb-3 text-indigo-400">
-                <Pin className="w-4 h-4" />
-                <span className="text-xs font-medium uppercase tracking-wide">Pinned Comment</span>
+            <div className="flex items-center gap-2 mb-2.5 text-indigo-400">
+                <Pin className="w-3.5 h-3.5 shrink-0" />
+                <span className="text-[11px] font-medium uppercase tracking-wide">Pinned Comment</span>
             </div>
         )}
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3 min-w-0">
             {comment.profile_image ? (
                 <img
                     src={comment.profile_image}
                     alt={`${comment.user_name}'s profile`}
-                    className={`w-10 h-10 rounded-full object-cover border-2 flex-shrink-0 ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 flex-shrink-0 ${
                         isPinned ? 'border-indigo-500/50' : 'border-indigo-500/30'
                     }`}
                     loading="lazy"
                 />
             ) : (
-                <div className={`p-2 rounded-full text-indigo-400 group-hover:bg-indigo-500/30 transition-colors ${
+                <div className={`p-2 rounded-full flex-shrink-0 text-indigo-400 group-hover:bg-indigo-500/30 transition-colors ${
                     isPinned ? 'bg-indigo-500/30' : 'bg-indigo-500/20'
                 }`}>
                     <UserCircle2 className="w-5 h-5" />
                 </div>
             )}
-            <div className="flex-grow min-w-0">
-                <div className="flex items-center justify-between gap-4 mb-2">
-                    <div className="flex items-center gap-2">
-                        <h4 className={`font-medium truncate ${
+            <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <h4 className={`font-medium text-sm sm:text-base break-words leading-snug ${
                             isPinned ? 'text-indigo-200' : 'text-white'
                         }`}>
                             {comment.user_name}
                         </h4>
                         {isPinned && (
-                            <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 rounded-full">
+                            <span className="px-2 py-0.5 text-[11px] shrink-0 bg-indigo-500/20 text-indigo-300 rounded-full">
                                 Admin
                             </span>
                         )}
                     </div>
-                    <span className="text-xs text-gray-400 whitespace-nowrap">
+                    <span className="text-[11px] text-gray-400 whitespace-nowrap shrink-0">
                         {formatDate(comment.created_at)}
                     </span>
                 </div>
-                <p className="text-gray-300 text-sm break-words leading-relaxed relative bottom-2">
+                <p className="text-gray-300 text-xs sm:text-sm break-words leading-relaxed">
                     {comment.content}
                 </p>
             </div>
@@ -357,7 +357,7 @@ const Komentar = () => {
 
     return (
         <div className="w-full bg-gradient-to-b from-white/10 to-white/5 rounded-2xl backdrop-blur-xl shadow-xl" data-aos="fade-up" data-aos-duration="1000">
-            <div className="p-6 border-b border-white/10" data-aos="fade-down" data-aos-duration="800">
+            <div className="p-4 sm:p-6 border-b border-white/10" data-aos="fade-down" data-aos-duration="800">
                 <div className="flex items-center gap-3">
                     <div className="p-2 rounded-xl bg-indigo-500/20">
                         <MessageCircle className="w-6 h-6 text-indigo-400" />
@@ -367,7 +367,7 @@ const Komentar = () => {
                     </h3>
                 </div>
             </div>
-            <div className="p-6 space-y-6">
+            <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
                 {error && (
                     <div className="flex items-center gap-2 p-4 text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl" data-aos="fade-in">
                         <AlertCircle className="w-5 h-5 flex-shrink-0" />
@@ -379,7 +379,7 @@ const Komentar = () => {
                     <CommentForm onSubmit={handleCommentSubmit} isSubmitting={isSubmitting} />
                 </div>
 
-                <div className="space-y-4 h-[328px] overflow-y-auto overflow-x-hidden custom-scrollbar pt-1 pr-1" data-aos="fade-up" data-aos-delay="200">
+                <div className="space-y-4 max-h-[360px] overflow-y-auto overflow-x-hidden custom-scrollbar pt-1 pr-1" data-aos="fade-up" data-aos-delay="200">
                     {pinnedComment && (
                         <div data-aos="fade-down" data-aos-duration="800">
                             <Comment 
