@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
@@ -11,6 +11,7 @@ import AnimatedBackground from "./components/Background";
 import LiveTelemetryBar from "./components/LiveTelemetryBar";
 import ArchitectureLab from "./components/ArchitectureLab";
 import AndroidLiveStage from "./components/AndroidLiveStage";
+import CryptoLab from "./components/CryptoLab";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
 import { AnimatePresence } from "framer-motion";
@@ -54,6 +55,7 @@ const LandingPage = ({
       <>
         <ArchitectureLab clusterState={clusterState} setClusterState={setClusterState} />
         <AndroidLiveStage />
+        <CryptoLab />
       </>
     )}
     <Suspense fallback={<div className="h-24" />}>

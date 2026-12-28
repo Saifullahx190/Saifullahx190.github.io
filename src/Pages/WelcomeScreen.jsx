@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Code2, Github, Globe, User } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
@@ -14,7 +14,7 @@ const TypewriterEffect = ({ text }) => {
       } else {
         clearInterval(timer);
       }
-    }, 85);
+    }, 80);
     return () => clearInterval(timer);
   }, [text]);
 
@@ -30,7 +30,7 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onLoadingComplete?.();
-    }, 2600);
+    }, 2500);
     return () => clearTimeout(timer);
   }, [onLoadingComplete]);
 
