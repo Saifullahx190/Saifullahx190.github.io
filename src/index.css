@@ -76,3 +76,11 @@
 html, body { overflow-x: clip; max-width: 100%; }
 
 section { content-visibility: auto; contain-intrinsic-size: 1px 560px; }
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[marquee_34s_linear_infinite\] { animation: none !important; }
+}

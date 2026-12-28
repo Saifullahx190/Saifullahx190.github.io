@@ -10,6 +10,8 @@ import About from "./Pages/About";
 import QuantumShaderBg from "./components/QuantumShaderBg";
 import MagneticSpotlight from "./components/MagneticSpotlight";
 import LiveTelemetryBar from "./components/LiveTelemetryBar";
+import TechTicker from "./components/TechTicker";
+import ErrorBoundary from "./components/ErrorBoundary";
 import CommandTerminal from "./components/CommandTerminal";
 import SaifullahCopilot from "./components/SaifullahCopilot";
 import QuickJumpDock from "./components/QuickJumpDock";
@@ -47,6 +49,7 @@ const LandingPage = ({
       onOpenTerminal={onOpenTerminal}
     />
     <Home />
+    <TechTicker />
     {viewMode === "engineer" && (
       <LiveTelemetryBar
         onOpenTerminal={onOpenTerminal}
@@ -212,6 +215,7 @@ function App() {
   }, []);
 
   return (
+    <ErrorBoundary>
     <HelmetProvider>
       <ScrollProgressRail />
       <PrintResume />
@@ -275,6 +279,7 @@ function App() {
         </div>
       </BrowserRouter>
     </HelmetProvider>
+    </ErrorBoundary>
   );
 }
 
