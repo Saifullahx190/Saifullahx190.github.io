@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+﻿import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
@@ -74,13 +74,7 @@ const ProjectPageLayout = () => (
 );
 
 function App() {
-  const [showWelcome, setShowWelcome] = useState(() => {
-    try {
-      return !sessionStorage.getItem("saifullah_seen_welcome_v3");
-    } catch {
-      return false;
-    }
-  });
+  const [showWelcome, setShowWelcome] = useState(true);
   const [viewMode, setViewMode] = useState("engineer");
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [matrixMode, setMatrixMode] = useState(false);
