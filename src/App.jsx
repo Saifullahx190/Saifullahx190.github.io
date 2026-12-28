@@ -9,12 +9,13 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import QuantumShaderBg from "./components/QuantumShaderBg";
 import LiveTelemetryBar from "./components/LiveTelemetryBar";
-import ArchitectureLab from "./components/ArchitectureLab";
-import AndroidLiveStage from "./components/AndroidLiveStage";
-import CryptoLab from "./components/CryptoLab";
-import DistributedLab from "./components/DistributedLab";
-import QuantumSystemsDeck from "./components/QuantumSystemsDeck";
-import SingularityLab from "./components/SingularityLab";
+const ArchitectureLab = lazy(() => import("./components/ArchitectureLab"));
+const AndroidLiveStage = lazy(() => import("./components/AndroidLiveStage"));
+const CryptoLab = lazy(() => import("./components/CryptoLab"));
+const DistributedLab = lazy(() => import("./components/DistributedLab"));
+const QuantumSystemsDeck = lazy(() => import("./components/QuantumSystemsDeck"));
+const SingularityLab = lazy(() => import("./components/SingularityLab"));
+const HypernovaLab = lazy(() => import("./components/HypernovaLab"));
 import QuickJumpDock from "./components/QuickJumpDock";
 import MagneticSpotlight from "./components/MagneticSpotlight";
 import CommandTerminal from "./components/CommandTerminal";
@@ -61,7 +62,7 @@ const LandingPage = ({
     )}
     <About />
     {viewMode === "engineer" && (
-      <>
+      <Suspense fallback={<div className="h-32" />}>
         <ArchitectureLab clusterState={clusterState} setClusterState={setClusterState} />
         <AndroidLiveStage />
         <CryptoLab />
@@ -72,7 +73,8 @@ const LandingPage = ({
         />
         <QuantumSystemsDeck onOpenTerminal={onOpenTerminal} onToggleMatrix={onToggleMatrix} />
         <SingularityLab />
-      </>
+        <HypernovaLab />
+      </Suspense>
     )}
     <Suspense fallback={<div className="h-24" />}>
       <Portofolio />
