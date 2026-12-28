@@ -14,6 +14,7 @@ import {
   HardDrive,
   Globe2,
   Languages,
+  Gauge,
 } from "lucide-react";
 import { runViewTransition } from "../utils/viewTransition";
 import { playClick } from "../utils/soundEngine";
@@ -32,6 +33,7 @@ const GenesisBay = lazy(() => import("./GenesisBay"));
 const SovereignBay = lazy(() => import("./SovereignBay"));
 const CelestialBay = lazy(() => import("./CelestialBay"));
 const TranscendenceBay = lazy(() => import("./TranscendenceBay"));
+const EternityBay = lazy(() => import("./EternityBay"));
 
 const BAYS = [
   { id: "android", label: "3-App Android", icon: Smartphone },
@@ -47,6 +49,7 @@ const BAYS = [
   { id: "opfs", label: "OPFS & Radar", icon: HardDrive },
   { id: "locks", label: "Web Locks & TZ", icon: Globe2 },
   { id: "codec", label: "Codec & Bengali", icon: Languages },
+  { id: "waterfall", label: "Waterfall & Pitch", icon: Gauge },
 ];
 
 const EngineeringOSHub = ({
@@ -71,13 +74,13 @@ const EngineeringOSHub = ({
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            APEX V14 TRANSCENDENCE • 13-BAY INTERACTIVE ENGINEERING OS
+            APEX V15 ETERNITY • 14-BAY INTERACTIVE ENGINEERING OS
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#6366f1] to-[#c084fc]">
             Live Systems Command Center
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto mt-2">
-            Switch between 13 real browser-native engines—zero heavy bloat, only the active module mounts for locked 120Hz scrolling.
+            Switch between 14 real browser-native engines—zero heavy bloat, only the active module mounts for locked 120Hz scrolling.
           </p>
         </div>
 
@@ -139,6 +142,7 @@ const EngineeringOSHub = ({
           {activeBay === "opfs" && <SovereignBay />}
           {activeBay === "locks" && <CelestialBay />}
           {activeBay === "codec" && <TranscendenceBay />}
+          {activeBay === "waterfall" && <EternityBay />}
         </Suspense>
         </ErrorBoundary>
       </div>
