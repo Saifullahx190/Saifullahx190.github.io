@@ -40,10 +40,14 @@ const ContactPage = () => {
       },
     });
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
     try {
       const formSubmitUrl = `https://formsubmit.co/ajax/${PROFILE.email}`;
       const response = await fetch(formSubmitUrl, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -58,10 +62,11 @@ const ContactPage = () => {
           _template: "table",
         }),
       });
+      clearTimeout(timeoutId);
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.success === "false" || data.success === false) {
-        throw new Error(data.message || "Delivery failed");
+        throw new Error(data.message || "FormSubmit requires activation or timed out");
       }
 
       Swal.fire({
@@ -77,14 +82,56 @@ const ContactPage = () => {
 
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      Swal.fire({
-        title: "Could Not Send",
-        text: `Please try again or email directly at ${PROFILE.email}`,
-        icon: "error",
+      clearTimeout(timeoutId);
+      const subject = encodeURIComponent(`Portfolio Message from ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      );
+      const mailtoHref = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+
+      const result = await Swal.fire({
+        title: "Quick Direct Send",
+        html: "Browser shield or FormSubmit activation paused background delivery. Choose an instant send method below:",
+        icon: "info",
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: "Send via FormSubmit Page",
+        denyButtonText: "Open Email App",
+        cancelButtonText: "Close",
         confirmButtonColor: "#6366f1",
+        denyButtonColor: "#10b981",
         background: "#030014",
         color: "#ffffff",
       });
+
+      if (result.isConfirmed) {
+        const f = document.createElement("form");
+        f.method = "POST";
+        f.action = `https://formsubmit.co/${PROFILE.email}`;
+        f.target = "_blank";
+        const fields = {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`,
+          _replyto: formData.email,
+          _captcha: "false",
+          _template: "table",
+        };
+        Object.entries(fields).forEach(([k, v]) => {
+          const inp = document.createElement("input");
+          inp.type = "hidden";
+          inp.name = k;
+          inp.value = v;
+          f.appendChild(inp);
+        });
+        document.body.appendChild(f);
+        f.submit();
+        document.body.removeChild(f);
+        setFormData({ name: "", email: "", message: "" });
+      } else if (result.isDenied) {
+        window.location.href = mailtoHref;
+      }
     } finally {
       setIsSubmitting(false);
     }

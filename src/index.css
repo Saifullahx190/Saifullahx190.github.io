@@ -84,3 +84,12 @@ section { content-visibility: auto; contain-intrinsic-size: 1px 560px; }
 @media (prefers-reduced-motion: reduce) {
   .animate-\[marquee_34s_linear_infinite\] { animation: none !important; }
 }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #120e2e inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
