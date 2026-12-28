@@ -1,105 +1,127 @@
 <div align="center">
 
-<h1>⚡ Md Abdur Rahman Saifullah — Engineering Portfolio OS</h1>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:030014,45:4f46e5,100:a855f7&height=210&section=header&text=SAIFULLAH%20OS&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Md%20Abdur%20Rahman%20Saifullah%20%E2%80%A2%20Android%20%26%20Full-Stack%20Architect&descAlignY=62&descSize=16" alt="Saifullah OS Banner" />
 
-<p><strong>Android &amp; Full-Stack Web Developer • Built for 120Hz Speed, Zero Bloat &amp; Browser-Native Systems</strong></p>
+<a href="https://saifullahx190.github.io">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Welcome+to+SaifullahOS+v15.2+%E2%80%94+120Hz+Engineering+Portfolio;14-Bay+Browser-Native+OS%3A+WASM+%E2%80%A2+WebGL2+%E2%80%A2+WebRTC+%E2%80%A2+OPFS;Kotlin+%26+Jetpack+Compose+%E2%80%A2+React+%26+Node.js+%E2%80%A2+Zero+Bloat;Live+Now+at+https%3A%2F%2Fsaifullahx190.github.io" alt="Typing SVG" />
+</a>
 
 <p>
   <a href="https://saifullahx190.github.io">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-saifullahx190.github.io-6366f1?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Portfolio" />
+    <img src="https://img.shields.io/badge/LAUNCH_LIVE_OS-saifullahx190.github.io-6366f1?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Portfolio" />
   </a>
-  <a href="https://react.dev">
-    <img src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18" />
+  <a href="https://polytechnicstrangers.bd">
+    <img src="https://img.shields.io/badge/LIVE_WEB-Polytechnic_Strangers-0ea5e9?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Polytechnic Strangers" />
   </a>
-  <a href="https://vitejs.dev">
-    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <a href="https://lostmodesty.org">
+    <img src="https://img.shields.io/badge/ANDROID_APP-Lost_Modesty-a855f7?style=for-the-badge&logo=android&logoColor=white" alt="Lost Modesty" />
   </a>
-  <a href="https://webassembly.org">
-    <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly" />
+  <a href="mailto:info.saifullahs@gmail.com">
+    <img src="https://img.shields.io/badge/CONTACT-info.saifullahs%40gmail.com-10b981?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
-  <a href="https://saifullahx190.github.io">
-    <img src="https://img.shields.io/badge/GitHub_Pages-CI%2FCD-10b981?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages" />
-  </a>
-</p>
-
-<p>
-  👉 <a href="https://saifullahx190.github.io"><strong>Explore the Live Portfolio → https://saifullahx190.github.io</strong></a>
 </p>
 
 </div>
 
----
-
-## ✨ What Makes This Portfolio Different?
-
-Instead of a static resume page, this portfolio runs as a lightweight, **120Hz interactive browser-native Engineering OS** powered by zero-bloat web standards—featuring an on-demand **14-Bay Live Systems Command Center**, a `Ctrl + K` interactive terminal (**SaifullahOS**), an offline-ready PWA Service Worker, and a dedicated **Recruiter / Engineer Mode** toggle.
-
-### 🧠 14-Bay Interactive Engineering OS Hub
-
-| Bay | Engine / Technology | What Visitors Can Run Live |
-| :--- | :--- | :--- |
-| **01** | **3-App Android Live Stage** | Interactive previews of *Lost Modesty*, *My Teletalk*, and *Titil Dot Net* (4-Room Wi-Fi Mapper & PTT) |
-| **02** | **3D Holographic ID & GitHub Pulse** | Tilt-reactive foil Engineer ID Card, Web Share API, and live cached GitHub REST telemetry |
-| **03** | **K8s Self-Healing Chaos Lab** | Dedicated Web Worker simulating pod scaling, DDoS bursts, and automated failover |
-| **04** | **WebAssembly (WASM) + Vitals + Voice** | Real hand-assembled WASM v1 binary benchmark, 0ms IndexedDB vault, Core Web Vitals & Voice OS |
-| **05** | **WebRTC P2P + Multi-Tab Sync** | In-browser `RTCPeerConnection` DataChannel loopback, Zero-Copy `ArrayBuffer` worker & `BroadcastChannel` sync |
-| **06** | **WebGPU Silicon + Native GZIP** | Live GPU/WebGPU adapter probe, native `CompressionStream("gzip")` & Chaos Traffic Router |
-| **07** | **OffscreenCanvas Physics + FFT Synth** | Dedicated-thread particle physics, 0KB Web Audio FFT spectrum, `ECDSA P-256` Passport & `.vcf` export |
-| **08** | **Web Crypto AES-256-GCM Lab** | Real browser `crypto.subtle` encryption, decryption & SHA-256 fingerprinting |
-| **09** | **Live Browser SQL + PDF Resume** | Sub-millisecond client-side SQL query engine, JSON Manifest exporter & 1-click executive PDF print |
-| **10** | **Semantic Vector AI + Demo Mode** | Zero-server cosine-similarity vector search, `Screen Wake Lock` & `EyeDropper` accent picker |
-| **11** | **Origin Private FS (OPFS) + Radar** | Real sandboxed browser filesystem read/write & live infrastructure edge latency radar |
-| **12** | **Web Locks Mutex + Timezone Sync** | Cross-tab `navigator.locks` exclusive mutex & live Bangladesh (`Asia/Dhaka`) vs visitor clock |
-| **13** | **Image Codec + Bengali Unicode** | Live Canvas WebP/JPEG/PNG encoder benchmark & `Intl.Segmenter` Bengali grapheme analyzer |
-| **14** | **Resource Waterfall + Audio Pitch** | Real `PerformanceNavigationTiming` telemetry & 20-second `SpeechSynthesis` executive briefing |
-
----
-
-## 🚀 Featured Production Projects
-
-| Project | Domain | Highlights | Link |
-| :--- | :--- | :--- | :--- |
-| **Polytechnic Strangers** | Full-Stack Web | Hardened BTEB PDF result parser (339 passing tests), 0ms IndexedDB cache, E2E-encrypted WebRTC study rooms, Anti-DDoS Nginx VPS | [polytechnicstrangers.bd](https://polytechnicstrangers.bd) |
-| **Lost Modesty** | Native Android | Kotlin, Jetpack Compose, Room & Firebase reading sanctuary with 365-day habit heatmap, OLED circadian themes & Play Store CI/CD | [lostmodesty.org](https://lostmodesty.org) |
-| **My Teletalk Redesign** | Native Android | Offline-first telecom companion with 30-day Account Digital Twin, Banglish search & Zero-Signal USSD/SMS fallback (`*111#` / `16222`) | Private Build |
-| **Titil Dot Net — ISP Field & HR** | Native Android | Kotlin, Jetpack Compose, Firebase AI Logic & App Check with 4-room Wi-Fi blueprint mapper, reseller wallet, TJ box tracking & PTT | Private Build |
-
----
-
-## ⚙️ Architecture & Performance
-
-- **GPU-Accelerated Background:** Custom raw WebGL2 GLSL aurora shader (`QuantumShaderBg`) with automatic `visibilitychange` pausing and `prefers-reduced-motion` fallback.
-- **On-Demand Code Splitting:** Heavy lab bays load via `React.lazy` + `Suspense` (only 1 active bay mounts at a time) paired with CSS `content-visibility: auto`.
-- **Crash-Proof Runtime:** Wrapped in a production React `ErrorBoundary`, native `document.startViewTransition` morphing, and offline-first PWA Service Worker caching.
-- **Zero-Bloat Stack:** React, Vite, Tailwind CSS, Framer Motion, and Lucide Icons—no heavy UI frameworks or oversized media bundles.
-
----
-
-## 🛠️ Local Development & Deployment
-
 ```bash
-# Clone the repository
-git clone [https://github.com/Saifullahx190/Saifullahx190.github.io.git](https://github.com/Saifullahx190/Saifullahx190.github.io.git)
-cd Saifullahx190.github.io
-
-# Install dependencies & start dev server
-npm install
-npm run dev
-
-# Build for production
-npm run build
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SAIFULLAH_OS KERNEL v15.2  •  ONLINE @ [https://saifullahx190.github.io](https://saifullahx190.github.io) │
+├─────────────────────────────────────────────────────────────────────────┤
+│  ENGINEER   : Md Abdur Rahman Saifullah (@Saifullahx190)                │
+│  FOCUS      : Native Android (Kotlin/Compose) + Full-Stack Systems      │
+│  PAYLOAD    : ~288 KB Total Source • 0 MUI • 0 AOS • 120Hz Locked       │
+│  ENGINES    : 14 Live Browser-Native Bays (WASM, WebGL2, WebRTC, OPFS)  │
+│  SHORTCUT   : Press [Ctrl + K] on live site to boot SaifullahOS Shell   │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
-Every push to `main` automatically builds and deploys to **[https://saifullahx190.github.io](https://saifullahx190.github.io)** via `.github/workflows/deploy.yml` (GitHub Actions + GitHub Pages).
+---
+
+## 🗺️ Live System Architecture (Interactive Blueprint)
+
+```mermaid
+flowchart LR
+    U[Visitor Browser • 120Hz] --> SW[PWA Service Worker v15.2]
+    SW --> GPU[WebGL2 GLSL Aurora Shader]
+    SW --> HERO[0KB 3D Geodesic Orbital Engine]
+    SW --> HUB{14-Bay Lazy OS Hub}
+    HUB --> B1[WebAssembly v1 Binary]
+    HUB --> B2[WebRTC P2P + BroadcastChannel]
+    HUB --> B3[OffscreenCanvas Physics + FFT Synth]
+    HUB --> B4[AES-256-GCM + ECDSA P-256 + SQL]
+    HUB --> B5[OPFS + IndexedDB 0ms + Web Locks]
+    HUB --> B6[3-App Live Android Stage]
+```
 
 ---
 
-## 📬 Connect with Me
+## 🧠 Interactive 14-Bay Browser-Native Command Center
 
-- 🌐 **Live Portfolio:** [saifullahx190.github.io](https://saifullahx190.github.io)
-- 🐙 **GitHub:** [@Saifullahx190](https://github.com/Saifullahx190)
-- 📧 **Email:** [info.saifullahs@gmail.com](mailto:info.saifullahs@gmail.com)
+<details open>
+<summary><strong>⚡ Click to Inspect All 14 Live Engines Running Inside This Portfolio</strong></summary>
+<br />
+
+| Bay | System Module | Live Browser API / Capability |
+| :---: | :--- | :--- |
+| **01** | **3-App Android Live Stage** | Interactive *Lost Modesty* 365-Day Heatmap, *My Teletalk* Digital Twin & *Titil Dot Net* 4-Room Wi-Fi Mapper |
+| **02** | **3D Holographic ID & GitHub Sync** | Tilt-reactive foil Engineer ID Card, `navigator.share` API & live cached GitHub REST telemetry |
+| **03** | **K8s Self-Healing Chaos Lab** | Dedicated Web Worker simulating pod replicas, traffic spikes & automated failover |
+| **04** | **WebAssembly + Vitals + Voice OS** | Real hand-assembled WASM v1 binary (`15M` ops), `0ms` IndexedDB vault, Core Web Vitals & Voice Navigation |
+| **05** | **WebRTC P2P + Multi-Tab Sync** | In-browser `RTCPeerConnection` DataChannel loopback, Zero-Copy `ArrayBuffer` worker & `<1ms` `BroadcastChannel` sync |
+| **06** | **WebGPU Silicon + Native GZIP** | Real `navigator.gpu` / GPU renderer probe, native `CompressionStream("gzip")` & Chaos Traffic Router |
+| **07** | **OffscreenCanvas + FFT + ECDSA** | Dedicated-thread particle physics, `0KB` Web Audio `AnalyserNode` FFT, `ECDSA P-256` Passport & `.vcf` export |
+| **08** | **Web Crypto AES-256-GCM Lab** | Real browser `crypto.subtle` encryption, decryption & SHA-256 fingerprinting |
+| **09** | **Live Browser SQL + PDF Resume** | Sub-millisecond client-side SQL engine (`SELECT * FROM projects`), JSON Manifest & 1-click PDF Print |
+| **10** | **Semantic Vector AI + Demo Mode** | Zero-server cosine-similarity vector search, `Screen Wake Lock` & `EyeDropper` live accent studio |
+| **11** | **Origin Private FS + Edge Radar** | Sandboxed browser filesystem (`navigator.storage.getDirectory`) & live host latency ping radar |
+| **12** | **Web Locks Mutex + Timezone Sync** | Cross-tab `navigator.locks` exclusive mutex & live Bangladesh (`Asia/Dhaka`) vs visitor clock |
+| **13** | **Image Codec + Bengali Unicode** | Live Canvas WebP/JPEG/PNG encoder benchmark & `Intl.Segmenter` Bengali grapheme analyzer |
+| **14** | **Resource Waterfall + Audio Pitch** | Real `PerformanceNavigationTiming` waterfall & 20-second `SpeechSynthesis` executive briefing |
+
+</details>
+
+---
+
+## 🚀 Flagship Production Systems
+
+| System | Stack | Engineering Highlights | Access |
+| :--- | :--- | :--- | :---: |
+| **Polytechnic Strangers** | React • Node.js • Nginx • Cloudflare | Hardened BTEB PDF parser (**339 passing tests**), `0ms` IndexedDB cache, ECDH + AES-256-GCM WebRTC study rooms, Anti-DDoS VPS | [🌐 Live](https://polytechnicstrangers.bd) |
+| **Lost Modesty** | Kotlin • Jetpack Compose • Room • Firebase | Reading & habit sanctuary with 365-day heatmap, OLED circadian themes, `EditorialFootnoteParser` & signed Play Store AAB CI/CD | [🌐 Web](https://lostmodesty.org) |
+| **My Teletalk Redesign** | Kotlin • Jetpack Compose • Firebase | Offline-first telecom companion (**32/32 JVM tests**), 30-day Digital Twin, Banglish search & Zero-Signal USSD/SMS (`*111#` / `16222`) | 🔒 Private |
+| **Titil Dot Net — ISP Field & HR** | Kotlin • Compose • Firebase AI Logic | Field ops app for TITIL.NET (Madhabpur) with 4-room Wi-Fi blueprint mapper, sub-dealer wallet, TJ box tracking, App Check & PTT | 🔒 Private |
+
+---
+
+## 📊 Live GitHub Telemetry
 
 <div align="center">
-  <sub>Crafted with precision by <strong>Md Abdur Rahman Saifullah</strong> • Press <code>Ctrl + K</code> on the live site to boot SaifullahOS</sub>
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Saifullahx190&show_icons=true&theme=tokyonight&bg_color=07051a&title_color=38bdf8&icon_color=a855f7&text_color=e2e8f0&border_color=312e81&border_radius=14" alt="Saifullah GitHub Stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Saifullahx190&layout=compact&theme=tokyonight&bg_color=07051a&title_color=38bdf8&text_color=e2e8f0&border_color=312e81&border_radius=14" alt="Top Languages" />
+</div>
+
+---
+
+<details>
+<summary><strong>🛠️ Local Development & Automatic GitHub Pages CI/CD</strong></summary>
+<br />
+
+```bash
+git clone [https://github.com/Saifullahx190/Saifullahx190.github.io.git](https://github.com/Saifullahx190/Saifullahx190.github.io.git)
+cd Saifullahx190.github.io
+npm install
+npm run dev
+```
+
+Every push to `main` triggers `.github/workflows/deploy.yml`, building with Vite and publishing directly to **[https://saifullahx190.github.io](https://saifullahx190.github.io)**.
+
+</details>
+
+<div align="center">
+  <br />
+  <a href="https://saifullahx190.github.io">
+    <img src="https://img.shields.io/badge/%E2%9A%A1_VISIT_LIVE_PORTFOLIO-saifullahx190.github.io-4f46e5?style=for-the-badge" alt="Visit Live Portfolio" />
+  </a>
+  <br /><br />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:a855f7,55:4f46e5,100:030014&height=110&section=footer" alt="Footer Wave" />
 </div>
